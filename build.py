@@ -16,7 +16,7 @@ APPS = {
         "about": [
             "Kamifold shows how to fold about a thousand origami models. You see the paper before and after each step, "
             "and between them the paper folds itself in 3D.",
-            "All lessons and every model of difficulty 1 are free, without a limit. So are Whale and Dove.",
+            "All lessons and every model of difficulty 1 are free, without a limit. So are the first 8 models of the path from sailboat to crane.",
         ],
         "privacy": [
             ("In short", ["Kamifold collects no data about you."]),
@@ -29,7 +29,7 @@ APPS = {
                 "We then have your mail address and what you wrote. We use it only to answer you, and delete it when you ask."]),
         ],
         "terms": [
-            ("What is free", ["All lessons and every model of difficulty 1 are free, without a limit. So are Whale and Dove."]),
+            ("What is free", ["All lessons and every model of difficulty 1 are free, without a limit. So are the first 8 models of the path from sailboat to crane."]),
             ("The subscription", [
                 "All other models need the subscription, for a month or for a year. The app shows the "
                 "price in your currency before you buy.",
