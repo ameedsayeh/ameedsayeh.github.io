@@ -4,7 +4,7 @@ from pathlib import Path
 
 MAIL = "ameed.say3h@gmail.com"
 DAY = "28 December 2026"
-NEWER = {("kamifold", "privacy"): "29 December 2026"}  # pages that changed after that day
+NEWER = {("kamifold", "privacy"): "29 December 2026", ("driftpiece", "privacy"): "29 December 2026"}  # pages that changed after that day
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 CANCEL = "https://support.apple.com/118428"
 REFUND = "https://reportaproblem.apple.com"
@@ -75,11 +75,20 @@ APPS = {
             "The section First Light is free. Each other section is bought once and stays yours, or all of them together.",
         ],
         "privacy": [
-            ("In short", ["Driftpiece collects nothing about you. There is no account, no advertising and no tracking."]),
+            ("In short", [
+                "There is no account, no advertising and no tracking across apps. Unless you say yes to our question, Driftpiece tells us nothing at all."]),
+            ("If you say yes to sharing how you use the app", [
+                "After your first finished puzzle the app asks once whether it may tell us how it is used. A yes helps us make it better. A no, or closing the question, changes nothing.",
+                "After a yes we learn which screens and buttons are used, in which section and size a puzzle is played and how far somebody gets, whether buying or fetching a section worked, whether something could not be saved or loaded and how smoothly the pieces move. With it come the version of the app, its language and whether the device is an iPhone or an iPad.",
+                "It never contains your name, your pictures, the name of a scene, where you are, or anything about your payment.",
+                "These notes go to Mixpanel, a service that counts them for us and keeps them in the European Union. They carry a random number that exists only on your device and says nothing about who you are. Every note is deleted two years after its day at the latest.",
+                "You can change your answer at any time in the settings of Driftpiece. Switching it off deletes the random number and everything that waits to be sent. After that nobody can tell which older notes came from your device, so we cannot find and delete them one by one either.",
+                "If you are under 16, please ask a parent before you say yes."]),
             ("What stays on your device", [
                 "Your progress, your gallery and the making of each scene stay on your device and in its normal backup.",
                 "A picture is added to Photos only when you choose that while sharing. Driftpiece cannot see your other photos.",
                 "A picture that you share goes only where you send it."]),
+            ("Sections", ["The pictures, films and music of a section come from Apple when you need them. Driftpiece does not learn who fetches them."]),
             ("Payments", ["Apple handles the purchase. Driftpiece does not see your payment details."]),
             ("If you write to us", [
                 "We then have your mail address and what you wrote. We use it only to answer you, and delete it when you ask."]),
@@ -97,7 +106,12 @@ APPS = {
             ("I bought a section, but it is locked", [
                 "Tap Restore purchases, on the page of a section or in the settings. Use the Apple account with which you paid."]),
             ("Can I get my money back?", [f"Apple decides about refunds: <a href='{REFUND}'>reportaproblem.apple.com</a>."]),
-            ("Do I need a network?", ["Only to buy or to restore. Everything else works without one."]),
+            ("What happens when I say yes to sharing how I use the app?", ["We learn which screens and buttons are used and how far a puzzle gets, never who you are. The <a href='privacy.html'>privacy policy</a> says it in full, and the switch is in the settings."]),
+            ("A section could not be fetched", ["Check the network and the free room on your device, then tap Try again. What you bought stays yours."]),
+            ("Where are my pictures after I changed my device?", ["Your gallery is part of the normal backup of your device. What you bought comes back with Restore purchases."]),
+            ("Can I make room on my device?", ["Yes. In the settings, under Fetched sections, you can remove a section. Your finished scenes stay, and it is fetched again when you open it."]),
+            ("How do I switch off the music?", ["Tap the note on the main screen. The sounds of nature have a switch of their own there."]),
+            ("Do I need a network?", ["To buy, to restore, and once for each section when it is fetched. Everything else works without one."]),
         ],
     },
 }
