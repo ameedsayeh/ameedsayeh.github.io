@@ -19,11 +19,31 @@ APPS = {
             "All lessons and every model of difficulty 1 are free, without a limit. So are the first 8 models of the path from sailboat to crane.",
         ],
         "privacy": [
-            ("In short", ["Kamifold collects no data about you."]),
+            ("In short", [
+                "Nothing is sent unless you say yes. There is no account, no advertising and no tracking across other apps."]),
+            ("If you say yes to sharing how you use the app", [
+                "The app then tells us how it is used: which screens and buttons are used, from which groups models are "
+                "opened, how difficult they are and how far people get, which lessons and which models of the path from "
+                "sailboat to crane are folded, whether a step is folded with the finger or watched, roughly how many folds "
+                "a free sheet has, what is done with models of your own but never their names, whether a model came to lie "
+                "on your table, whether there is a subscription and whether buying worked, and whether something could not "
+                "be saved or loaded. With it go the time, the version and the language of the app, and whether it runs on "
+                "a phone or a tablet.",
+                "A random number tells us that two of these notes come from the same device. It is made when you say yes, "
+                "and it says nothing about who you are.",
+                "We never send your name, your mail address, your location or anything you type.",
+                "The notes go to Mixpanel, a service that counts them for us and keeps them in the European Union. We ask "
+                "it not to work out where you are. We use the notes only to make the app better.",
+                "You can change your answer in the settings at any time. If you switch it off, the app deletes the random "
+                "number and every note that still waits. Notes that were sent before stay with Mixpanel, but this device "
+                "has no longer anything in common with them.",
+                "If you are under 16, ask a parent before you say yes."]),
+            ("The camera", [
+                "It is used only to show a finished model on your table, after you ask for it. No picture of it is kept or sent."]),
             ("What stays on your device", [
-                "Kept on your device only: the step where you stopped, the models you finished, your favourites, whether "
-                "music and sounds are on, and whether the app has asked you for a rating before.",
-                "There is no account, no advertising, no tracking and no use of the camera."]),
+                "Kept on your device only: the step where you stopped, the models you finished, your favourites, the sheet "
+                "that you fold freely, your own models with their names, whether you have folded a step with the finger, "
+                "whether music and sounds are on, and whether the app has asked you for a rating or about sharing before."]),
             ("Payments", ["Apple handles all payments. We do not see your name, your address or your payment details."]),
             ("If you write to us", [
                 "We then have your mail address and what you wrote. We use it only to answer you, and delete it when you ask."]),
