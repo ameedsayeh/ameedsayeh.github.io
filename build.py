@@ -4,6 +4,7 @@ from pathlib import Path
 
 MAIL = "ameed.say3h@gmail.com"
 DAY = "28 December 2026"
+NEWER = {("kamifold", "privacy"): "29 December 2026"}  # pages that changed after that day
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 CANCEL = "https://support.apple.com/118428"
 REFUND = "https://reportaproblem.apple.com"
@@ -20,7 +21,8 @@ APPS = {
         ],
         "privacy": [
             ("In short", [
-                "Nothing is sent unless you say yes. There is no account, no advertising and no tracking across other apps."]),
+                "Nothing is sent unless you say yes. There is no account, no advertising, no tracking across other apps and no "
+                "use of the camera."]),
             ("If you say yes to sharing how you use the app", [
                 "The app then tells us how it is used: which screens and buttons are used, from which groups models are "
                 "opened, how difficult they are and how far people get, which lessons and which models of the path from "
@@ -38,12 +40,9 @@ APPS = {
                 "number and every note that still waits. Notes that were sent before stay with Mixpanel, but this device "
                 "has no longer anything in common with them.",
                 "If you are under 16, ask a parent before you say yes."]),
-            ("The camera", [
-                "It is used only to show a finished model on your table, after you ask for it. No picture of it is kept or sent."]),
             ("What stays on your device", [
-                "Kept on your device only: the step where you stopped, the models you finished, your favourites, the sheet "
-                "that you fold freely, your own models with their names, whether you have folded a step with the finger, "
-                "whether music and sounds are on, and whether the app has asked you for a rating or about sharing before."]),
+                "Kept on your device only: the step where you stopped, the models you finished, your favourites, whether "
+                "music and sounds are on, and whether the app has asked you for a rating or about sharing before."]),
             ("Payments", ["Apple handles all payments. We do not see your name, your address or your payment details."]),
             ("If you write to us", [
                 "We then have your mail address and what you wrote. We use it only to answer you, and delete it when you ask."]),
@@ -141,7 +140,7 @@ for folder, app in APPS.items():
     ask = ("Questions?", [f"Write to <a href='mailto:{MAIL}'>{MAIL}</a>."])
     for name, title in TITLES.items():
         some = app[name] + ([LICENCE] if name == "terms" else []) + ([CHANGES] if name != "support" else []) + [ask]
-        day = "" if name == "support" else f"<p class='day'>Of {DAY}</p>"
+        day = "" if name == "support" else f"<p class='day'>Of {NEWER.get((folder, name), DAY)}</p>"
         (to / f"{name}.html").write_text(page(app, f"{title} – {app['name']}", parts(some) + day, title))
 first = {"name": "Apps", "line": "Kamifold and Driftpiece", "colours": ("#3b4a46", "#1c2623", "#fbf7ee")}
 cards = "".join(
