@@ -37,8 +37,9 @@ APPS = {
                 "The notes go to Mixpanel, a service that counts them for us and keeps them in the European Union. We ask "
                 "it not to work out where you are. We use the notes only to make the app better.",
                 "You can change your answer in the settings at any time. If you switch it off, the app deletes the random "
-                "number and every note that still waits. Notes that were sent before stay with Mixpanel, but this device "
-                "has no longer anything in common with them.",
+                "number and every note that still waits. Notes that were sent before stay with Mixpanel until we "
+                "delete them there. They hold nothing that says who you are, so we cannot find the notes of one person "
+                "afterwards. Mixpanel may use them only for us and has to protect them as we do.",
                 "If you are under 16, ask a parent before you say yes."]),
             ("What stays on your device", [
                 "Kept on your device only: the step where you stopped, the models you finished, your favourites, whether "
