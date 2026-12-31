@@ -5,7 +5,7 @@ from pathlib import Path
 
 MAIL = "ameed.say3h@gmail.com"
 DAY = "28 December 2026"
-NEWER = {("snipfold", "privacy"): "31 December 2026", ("snipfold", "terms"): "31 December 2026", ("kamifold", "privacy"): "29 December 2026", ("driftpiece", "privacy"): "29 December 2026", ("embroidery", "privacy"): "31 December 2026", ("embroidery", "terms"): "31 December 2026"}  # pages that changed after that day
+NEWER = {("snipfold", "privacy"): "31 December 2026", ("snipfold", "terms"): "31 December 2026", ("kamifold", "privacy"): "29 December 2026", ("driftpiece", "privacy"): "29 December 2026", ("embroidery", "privacy"): "31 December 2026", ("embroidery", "terms"): "1 January 2027"}  # pages that changed after that day
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 CANCEL = "https://support.apple.com/118428"
 REFUND = "https://reportaproblem.apple.com"
@@ -121,7 +121,7 @@ APPS = {
         "colours": ("#2b52be", "#182550", "#ffffff"),
         "about": [
             "You see a picture made of coloured squares, and beside it lies empty cloth in a wooden hoop. Choose a thread, pull your finger across the cloth, and the picture appears in cross stitch.",
-            "There are 500 levels and five ways to play. All of them are free. One payment opens pictures from as many photos of your own as you like.",
+            "There are 1,000 levels and five ways to play. The first 100 levels are free. The others come in packs of 100, or all at once together with pictures from as many photos of your own as you like.",
         ],
         "privacy": [
             ("In short", ["There is no account, no advertising and no tracking across apps. Unless you say yes to our question, Embroidery tells us nothing at all."]),
@@ -140,9 +140,9 @@ APPS = {
             ("If you write to us", ["We then have your mail address and what you wrote. We use it only to answer you, and delete it when you ask."]),
         ],
         "terms": [
-            ("What is free", ["All 500 levels are free, with every feature, and so is one picture from a photo of your own."]),
+            ("What is free", ["The first 100 levels are free, with every feature, and so is one picture from a photo of your own."]),
             ("What you can buy", [
-                "One payment opens pictures from as many photos as you like. It stays yours for good. It is no subscription. The app shows the price in your currency before you buy.",
+                "Levels 101 to 1,000 come in nine packs of 100, and you can buy each pack by itself. Or you buy all levels at once, and with them pictures from as many of your photos as you like. You pay once, and it stays yours for good. It is no subscription. The app shows the price in your currency before you buy.",
                 f"Apple handles payment and refunds: <a href='{REFUND}'>reportaproblem.apple.com</a>."]),
             ("Your pictures and ours", [
                 "Your own pictures belong to you. Please use only photos that you are allowed to use.",
@@ -153,10 +153,10 @@ APPS = {
             ("A stitch is wrong. How do I change it?", [
                 "Take the right thread and tap the stitch, or begin a drag on it, and it is sewn over. With the scissors you take stitches out. Undo takes back the last move."]),
             ("I do not know how to go on", [
-                "Tap Hint. It says what is different and where, as often as you like, and costs nothing. In a secret picture it tells you which row or column to look at next. Three levels are always open, so you can also try another one."]),
+                "Tap Hint. It says what is different and where, as often as you like, and costs nothing. In a secret picture it tells you which row or column to look at next. In each pack three levels are always open, so you can also try another one."]),
             ("My picture looks right, but I miss a star", [
                 "One star needs 75 %, two need 90 %, three need 98 %. Tap Improve it, and the app shows each difference."]),
-            ("I paid, but a second photo asks for the price again", ["Open the settings and tap Restore purchase. Use the Apple account with which you paid."]),
+            ("I paid, but a pack or a second photo is still locked", ["Open the settings and tap Restore purchase. Use the Apple account with which you paid."]),
             ("Can I get my money back?", [f"Apple decides about refunds: <a href='{REFUND}'>reportaproblem.apple.com</a>."]),
             ("How do I switch off the music, or make it quieter?", ["In the settings, under Sound and touch. There you can also choose another piece."]),
             ("What happens when I say yes to sharing how I use the app?", ["We learn which screens and buttons are used and how far a level gets, never who you are. The <a href='privacy.html'>privacy policy</a> says it in full, and the switch is in the settings."]),
