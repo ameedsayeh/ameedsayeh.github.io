@@ -5,7 +5,7 @@ from pathlib import Path
 
 MAIL = "ameed.say3h@gmail.com"
 DAY = "28 December 2026"
-NEWER = {("snipfold", "privacy"): "31 December 2026", ("snipfold", "terms"): "31 December 2026", ("kamifold", "privacy"): "29 December 2026", ("driftpiece", "privacy"): "29 December 2026", ("embroidery", "privacy"): "31 December 2026", ("embroidery", "terms"): "1 January 2027"}  # pages that changed after that day
+NEWER = {("snipfold", "privacy"): "31 December 2026", ("snipfold", "terms"): "31 December 2026", ("kamifold", "privacy"): "29 December 2026", ("driftpiece", "privacy"): "29 December 2026", ("needlefox", "privacy"): "1 January 2027", ("needlefox", "terms"): "1 January 2027"}  # pages that changed after that day
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 CANCEL = "https://support.apple.com/118428"
 REFUND = "https://reportaproblem.apple.com"
@@ -115,8 +115,8 @@ APPS = {
             ("Do I need a network?", ["To buy, to restore, and once for each section when it is fetched. Everything else works without one."]),
         ],
     },
-    "embroidery": {
-        "name": "Embroidery",
+    "needlefox": {
+        "name": "Needlefox",
         "line": "See a picture. Sew it yourself.",
         "colours": ("#2b52be", "#182550", "#ffffff"),
         "about": [
@@ -124,13 +124,13 @@ APPS = {
             "There are 1,000 levels and five ways to play. The first 100 levels are free. The others come in packs of 100, or all at once together with pictures from as many photos of your own as you like.",
         ],
         "privacy": [
-            ("In short", ["There is no account, no advertising and no tracking across apps. Unless you say yes to our question, Embroidery tells us nothing at all."]),
+            ("In short", ["There is no account, no advertising and no tracking across apps. Unless you say yes to our question, Needlefox tells us nothing at all."]),
             ("If you say yes to sharing how you use the app", [
                 "After a few finished levels the app asks once whether it may tell us how it is used. A yes helps us make it better. A no, or closing the question, changes nothing.",
                 "After a yes we learn which screens and buttons are used, which kinds of levels are played, how far somebody gets and roughly how long it takes, which cloth, wood or music is changed, and whether buying worked. With it come the version of the app, its language and whether the device is an iPhone or an iPad.",
                 "It never contains your name, your photos, the names of your pictures, where you are, or anything about your payment.",
                 "These notes go to Mixpanel, a service that counts them for us and keeps them in the European Union. They carry a random number that exists only on your device and says nothing about who you are. Every note is deleted two years after its day at the latest.",
-                "You can change your answer at any time in the settings of Embroidery. Switching it off deletes the random number and everything that waits to be sent. After that nobody can tell which older notes came from your device, so we cannot find and delete them one by one either.",
+                "You can change your answer at any time in the settings of Needlefox. Switching it off deletes the random number and everything that waits to be sent. After that nobody can tell which older notes came from your device, so we cannot find and delete them one by one either.",
                 "If you are under 16, please ask a parent before you say yes."]),
             ("What stays on your device", [
                 "Your stitches, your stars, your settings and the pictures from your photos stay on your device and in its normal backup. If you delete the app, they are deleted too.",
@@ -242,7 +242,7 @@ def parts(some: list) -> str:
 
 
 here = Path(__file__).parent
-# `python3 build.py embroidery` writes that app and the first page only. Kamifold's privacy.html online is changed by hand for its
+# `python3 build.py needlefox` writes that app and the first page only. Kamifold's privacy.html online is changed by hand for its
 # version 1.0, and the text above is not: write kamifold only when both say the same.
 for folder, app in APPS.items():
     if sys.argv[1:] and folder not in sys.argv[1:]:
