@@ -1,10 +1,11 @@
 """python3 build.py: writes the pages. Plain HTML, no cookies, no scripts, nothing loaded from elsewhere."""
 from html import escape
+import sys
 from pathlib import Path
 
 MAIL = "ameed.say3h@gmail.com"
 DAY = "28 December 2026"
-NEWER = {("kamifold", "privacy"): "29 December 2026", ("driftpiece", "privacy"): "29 December 2026"}  # pages that changed after that day
+NEWER = {("kamifold", "privacy"): "29 December 2026", ("driftpiece", "privacy"): "29 December 2026", ("embroidery", "privacy"): "31 December 2026", ("embroidery", "terms"): "31 December 2026"}  # pages that changed after that day
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 CANCEL = "https://support.apple.com/118428"
 REFUND = "https://reportaproblem.apple.com"
@@ -114,6 +115,54 @@ APPS = {
             ("Do I need a network?", ["To buy, to restore, and once for each section when it is fetched. Everything else works without one."]),
         ],
     },
+    "embroidery": {
+        "name": "Embroidery",
+        "line": "See a picture. Sew it yourself.",
+        "colours": ("#2b52be", "#182550", "#ffffff"),
+        "about": [
+            "You see a picture made of coloured squares, and beside it lies empty cloth in a wooden hoop. Choose a thread, pull your finger across the cloth, and the picture appears in cross stitch.",
+            "There are 500 levels and five ways to play. All of them are free. One payment opens pictures from as many photos of your own as you like.",
+        ],
+        "privacy": [
+            ("In short", ["There is no account, no advertising and no tracking across apps. Unless you say yes to our question, Embroidery tells us nothing at all."]),
+            ("If you say yes to sharing how you use the app", [
+                "After a few finished levels the app asks once whether it may tell us how it is used. A yes helps us make it better. A no, or closing the question, changes nothing.",
+                "After a yes we learn which screens and buttons are used, which kinds of levels are played, how far somebody gets and roughly how long it takes, which cloth, wood or music is changed, and whether buying worked. With it come the version of the app, its language and whether the device is an iPhone or an iPad.",
+                "It never contains your name, your photos, the names of your pictures, where you are, or anything about your payment.",
+                "These notes go to Mixpanel, a service that counts them for us and keeps them in the European Union. They carry a random number that exists only on your device and says nothing about who you are. Every note is deleted two years after its day at the latest.",
+                "You can change your answer at any time in the settings of Embroidery. Switching it off deletes the random number and everything that waits to be sent. After that nobody can tell which older notes came from your device, so we cannot find and delete them one by one either.",
+                "If you are under 16, please ask a parent before you say yes."]),
+            ("What stays on your device", [
+                "Your stitches, your stars, your settings and the pictures from your photos stay on your device and in its normal backup. If you delete the app, they are deleted too.",
+                "The app sees only the photos that you choose yourself. A chosen photo becomes a picture on your device, and is never sent anywhere.",
+                "A picture that you share goes only where you send it. It is added to Photos only when you choose that while sharing."]),
+            ("Payments", ["Apple handles the purchase. We see neither your name nor how you pay."]),
+            ("If you write to us", ["We then have your mail address and what you wrote. We use it only to answer you, and delete it when you ask."]),
+        ],
+        "terms": [
+            ("What is free", ["All 500 levels are free, with every feature, and so is one picture from a photo of your own."]),
+            ("What you can buy", [
+                "One payment opens pictures from as many photos as you like. It stays yours for good. It is no subscription. The app shows the price in your currency before you buy.",
+                f"Apple handles payment and refunds: <a href='{REFUND}'>reportaproblem.apple.com</a>."]),
+            ("Your pictures and ours", [
+                "Your own pictures belong to you. Please use only photos that you are allowed to use.",
+                "The pictures of the levels were designed for this app with the help of an AI. You may use a picture of your finished hoop in any way you like."]),
+        ],
+        "support": [
+            ("Where can I sew?", ["On the cloth inside the red stitched hem. A touch on the felt around it lights the hem up."]),
+            ("A stitch is wrong. How do I change it?", [
+                "Take the right thread and tap the stitch, or begin a drag on it, and it is sewn over. With the scissors you take stitches out. Undo takes back the last move."]),
+            ("I do not know how to go on", [
+                "Tap Hint. It says what is different and where, as often as you like, and costs nothing. In a secret picture it tells you which row or column to look at next. Three levels are always open, so you can also try another one."]),
+            ("My picture looks right, but I miss a star", [
+                "One star needs 75 %, two need 90 %, three need 98 %. Tap Improve it, and the app shows each difference."]),
+            ("I paid, but a second photo asks for the price again", ["Open the settings and tap Restore purchase. Use the Apple account with which you paid."]),
+            ("Can I get my money back?", [f"Apple decides about refunds: <a href='{REFUND}'>reportaproblem.apple.com</a>."]),
+            ("How do I switch off the music, or make it quieter?", ["In the settings, under Sound and touch. There you can also choose another piece."]),
+            ("What happens when I say yes to sharing how I use the app?", ["We learn which screens and buttons are used and how far a level gets, never who you are. The <a href='privacy.html'>privacy policy</a> says it in full, and the switch is in the settings."]),
+            ("Do I need a network?", ["Only to buy and to restore. Everything else works without one. If you share how the app is used, those notes are sent when there is one."]),
+        ],
+    },
 }
 LICENCE = ("Everything else", [f"For everything not written here, <a href='{EULA}'>Apple's standard licence</a> applies."])
 CHANGES = ("Changes", ["If this text changes, the new version stands here with its date."])
@@ -149,7 +198,11 @@ def parts(some: list) -> str:
 
 
 here = Path(__file__).parent
+# `python3 build.py embroidery` writes that app and the first page only. Kamifold's privacy.html online is changed by hand for its
+# version 1.0, and the text above is not: write kamifold only when both say the same.
 for folder, app in APPS.items():
+    if sys.argv[1:] and folder not in sys.argv[1:]:
+        continue
     to = here / folder
     (to / "index.html").write_text(page(app, app["name"], "".join(f"<p>{t}</p>" for t in app["about"])))
     ask = ("Questions?", [f"Write to <a href='mailto:{MAIL}'>{MAIL}</a>."])
@@ -157,9 +210,10 @@ for folder, app in APPS.items():
         some = app[name] + ([LICENCE] if name == "terms" else []) + ([CHANGES] if name != "support" else []) + [ask]
         day = "" if name == "support" else f"<p class='day'>Of {NEWER.get((folder, name), DAY)}</p>"
         (to / f"{name}.html").write_text(page(app, f"{title} – {app['name']}", parts(some) + day, title))
-first = {"name": "Apps", "line": "Kamifold and Driftpiece", "colours": ("#3b4a46", "#1c2623", "#fbf7ee")}
+NAMES = ", ".join(a["name"] for a in APPS.values())
+first = {"name": "Apps", "line": NAMES, "colours": ("#3b4a46", "#1c2623", "#fbf7ee")}
 cards = "".join(
     f"<h2><a href='{f}/index.html'>{a['name']}</a></h2><p>{a['line']}</p>" for f, a in APPS.items())
-html = page(first, "Kamifold and Driftpiece", cards)
-html = html[: html.index("<header>")] + "<header><h1>Kamifold and Driftpiece</h1><p>Two quiet apps</p></header>" + html[html.index("<main>") : html.index("<nav>")] + "</body></html>\n"
+html = page(first, "Quiet apps", cards)
+html = html[: html.index("<header>")] + f"<header><h1>Quiet apps</h1><p>{NAMES}</p></header>" + html[html.index("<main>") : html.index("<nav>")] + "</body></html>\n"
 (here / "index.html").write_text(html.replace('<link rel="icon" href="icon.png">', '<link rel="icon" href="kamifold/icon.png">'))
